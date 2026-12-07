@@ -1,0 +1,988 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#d90429">
+<title>AdPulse | Brand Spotter</title>
+
+<style>
+:root{
+  --red:#d90429;
+  --darkred:#a30220;
+  --white:#fff;
+  --black:#1b1b1f;
+  --muted:#777;
+  --green:#16a34a;
+}
+
+*{box-sizing:border-box}
+
+body{
+  margin:0;
+  font-family:system-ui,-apple-system,"Segoe UI",sans-serif;
+  background:var(--red);
+  color:var(--white);
+  min-height:100vh;
+  display:flex;
+  flex-direction:column;
+}
+
+header{
+  text-align:center;
+  padding:23px 15px 16px;
+}
+
+.logo{
+  font-size:25px;
+  font-weight:900;
+  letter-spacing:3px;
+}
+
+.logo span{color:#fff}
+
+.subtitle{
+  font-size:12px;
+  opacity:.85;
+  margin-top:5px;
+  letter-spacing:1px;
+}
+
+main{
+  flex:1;
+  display:flex;
+  justify-content:center;
+  padding:10px 13px 25px;
+}
+
+.card{
+  width:100%;
+  max-width:460px;
+  background:#fff;
+  color:var(--black);
+  border-radius:22px;
+  padding:17px;
+  align-self:flex-start;
+  box-shadow:0 12px 35px rgba(0,0,0,.2);
+}
+
+.top{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  margin-bottom:13px;
+  font-size:13px;
+  color:#666;
+}
+
+.flame{
+  background:var(--red);
+  color:#fff;
+  padding:8px 13px;
+  border-radius:20px;
+  font-size:15px;
+  font-weight:850;
+  box-shadow:0 3px 0 #a30220;
+}
+
+.reward{
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  background:#fff0f2;
+  border:1px solid #ffd4dc;
+  border-radius:12px;
+  padding:11px 13px;
+  margin-bottom:13px;
+}
+
+.reward small{
+  color:#777;
+  font-size:12px;
+}
+
+.reward strong{
+  color:var(--red);
+  font-size:17px;
+}
+
+.bar{
+  height:7px;
+  background:#f1d5da;
+  border-radius:10px;
+  overflow:hidden;
+  margin-bottom:16px;
+}
+
+.bar div{
+  height:100%;
+  background:var(--red);
+  transition:width .3s;
+}
+
+.video-title{
+  font-size:13px;
+  font-weight:750;
+  margin-bottom:9px;
+  color:#555;
+}
+
+.frame{
+  position:relative;
+  width:100%;
+  max-width:260px;
+  aspect-ratio:9/16;
+  margin:auto;
+  border-radius:15px;
+  overflow:hidden;
+  background:#111;
+}
+
+.frame iframe,
+.frame .note,
+.frame .yt-player{
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  border:0;
+}
+
+.note{
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  text-align:center;
+  padding:15px;
+  color:#fff;
+  background:#222;
+  font-size:13px;
+  line-height:1.5;
+}
+
+.tap{
+  position:absolute;
+  inset:0;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  background:transparent;
+  border:0;
+  cursor:pointer;
+  z-index:2;
+}
+
+.tap span{
+  width:62px;
+  height:62px;
+  border-radius:50%;
+  background:rgba(0,0,0,.65);
+  color:#fff;
+  font-size:27px;
+  display:flex;
+  align-items:center;
+  justify-content:center;
+}
+
+.tap.on span{opacity:0}
+
+.video-controls{
+  max-width:260px;
+  margin:11px auto 0;
+  display:grid;
+  grid-template-columns:1fr 1.4fr 1fr;
+  gap:8px;
+}
+
+.vbtn{
+  padding:11px 5px;
+  border:1px solid #e6e6e6;
+  border-radius:10px;
+  background:#fff;
+  color:var(--red);
+  font-size:13px;
+  font-weight:750;
+  cursor:pointer;
+}
+
+.vbtn:active{background:#fff0f2}
+
+.question{
+  font-size:18px;
+  font-weight:800;
+  line-height:1.4;
+  margin:20px 0 12px;
+}
+
+.opt{
+  display:block;
+  width:100%;
+  text-align:left;
+  margin-top:9px;
+  padding:14px;
+  font-size:15px;
+  border:1.5px solid #e2e2e2;
+  border-radius:11px;
+  background:#fff;
+  color:#242424;
+  font-weight:700;
+  cursor:pointer;
+  transition:.15s;
+}
+
+.opt:active{transform:scale(.985)}
+
+.opt.bad{
+  background:var(--red);
+  border-color:var(--red);
+  color:#fff;
+  animation:shake .3s;
+}
+
+.opt.good{
+  background:var(--green);
+  border-color:var(--green);
+  color:#fff;
+}
+
+.opt:disabled{
+  cursor:not-allowed;
+  opacity:.75;
+}
+
+.feedback{
+  min-height:25px;
+  text-align:center;
+  margin-top:12px;
+  font-size:13px;
+  font-weight:750;
+  color:var(--red);
+}
+
+.done{
+  text-align:center;
+  padding:28px 8px;
+  color:var(--black);
+}
+
+.done .trophy{
+  font-size:66px;
+  margin-bottom:10px;
+}
+
+.done h2{
+  font-size:25px;
+  color:var(--red);
+  margin:5px 0;
+}
+
+.done p{
+  font-size:14px;
+  color:#666;
+  line-height:1.6;
+}
+
+.final-flame{
+  background:#fff0f2;
+  border-radius:15px;
+  padding:18px;
+  margin:20px 0;
+}
+
+.final-flame strong{
+  display:block;
+  font-size:34px;
+  color:var(--red);
+}
+
+.final-flame small{color:#666}
+
+.close-btn{
+  width:100%;
+  border:0;
+  padding:16px;
+  background:var(--red);
+  color:#fff;
+  border-radius:12px;
+  font-size:15px;
+  font-weight:800;
+  cursor:pointer;
+}
+
+.close-btn:active{background:var(--darkred)}
+
+.done-note{
+  font-size:12px!important;
+  margin-top:14px;
+}
+
+footer{
+  text-align:center;
+  padding:15px;
+  font-size:11px;
+  opacity:.85;
+  letter-spacing:.5px;
+}
+
+canvas.confetti{
+  position:fixed;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+  z-index:20;
+}
+
+@keyframes shake{
+  0%,100%{transform:translateX(0)}
+  25%{transform:translateX(-6px)}
+  75%{transform:translateX(6px)}
+}
+
+@keyframes bump{
+  50%{transform:scale(1.17)}
+}
+
+.flame.bump{animation:bump .3s}
+</style>
+</head>
+
+<body>
+
+<header>
+  <div class="logo">AD<span>PULSE</span></div>
+  <div class="subtitle">BRAND SPOTTER TASK</div>
+</header>
+
+<main>
+  <div class="card" id="app"></div>
+</main>
+
+<footer>
+  ADPULSE • DAILY BRAND RECOGNITION TASK
+</footer>
+
+<script>
+
+/* ================= SETTINGS ================= */
+
+const NO_MORE = "No more tasks for today";
+
+/* EXACTLY 10 NEW VIDEO SOURCES */
+
+const VIDEOS = [
+  "lzOYnEwYgtg",  // MassMutual
+  "EekVt5B7Mko",  // Spotify
+  "ycuEehy50Ps",  // HSBC
+  "vAf5TjiUJgo",  // CeraVe
+  "OIYIK3f7r2I",  // Gogoro
+  "ByUr54f6jIc",  // Uber
+  "O4fSZWpjcss",  // RHB Bank
+  "WsX_x4myTz0",  // KFC
+  "cQX-QXxwGvA",  // Volvo
+  "WKTwnQMb2vw"   // The North Face
+];
+
+/* ================= QUESTIONS ================= */
+
+const P = (answer,wrong) => ({
+  q:"Which brand is in this video?",
+  answer,
+  options:[answer,...wrong]
+});
+
+/* EXACTLY 10 NEW TASKS */
+
+const TASKS = [
+  P("MassMutual",["Prudential","MetLife","AIG"]),
+  P("Spotify",["Apple Music","YouTube Music","Deezer"]),
+  P("HSBC",["Citibank","Standard Chartered","Barclays"]),
+  P("CeraVe",["Cetaphil","Neutrogena","La Roche-Posay"]),
+  P("Gogoro",["NIU","Vespa","Segway"]),
+  P("Uber",["Bolt","Lyft","Grab"]),
+  P("RHB Bank",["Maybank","CIMB","Public Bank"]),
+  P("KFC",["Burger King","Popeyes","Wendy's"]),
+  P("Volvo",["Audi","Mercedes-Benz","Lexus"]),
+  P("The North Face",["Patagonia","Columbia","Arc'teryx"])
+];
+
+/* ================= STATE ================= */
+
+const app=document.getElementById("app");
+
+/* New key keeps this round separate from previous rounds */
+const KEY="brandspotter_fresh10_round2_"+
+  new Date().toISOString().slice(0,10);
+
+let idx=0;
+let token=0;
+let player=null;
+let playing=false;
+let finishing=false;
+
+try{
+  idx=parseInt(localStorage.getItem(KEY)||"0",10)||0;
+}catch(e){}
+
+idx=Math.max(0,Math.min(idx,TASKS.length));
+
+const save=()=>{
+  try{
+    localStorage.setItem(KEY,String(idx));
+  }catch(e){}
+};
+
+const flames=()=>idx*50;
+
+const shuffle=a=>
+  a.map(v=>[Math.random(),v])
+   .sort((x,y)=>x[0]-y[0])
+   .map(p=>p[1]);
+
+/* ================= YOUTUBE API ================= */
+
+let ytApiPromise=null;
+
+function loadYouTubeAPI(){
+
+  if(window.YT&&window.YT.Player){
+    return Promise.resolve();
+  }
+
+  if(ytApiPromise)return ytApiPromise;
+
+  ytApiPromise=new Promise((resolve,reject)=>{
+
+    const timeout=setTimeout(()=>{
+      reject(new Error("YouTube API loading timed out"));
+    },15000);
+
+    const previous=window.onYouTubeIframeAPIReady;
+
+    window.onYouTubeIframeAPIReady=()=>{
+
+      clearTimeout(timeout);
+
+      if(typeof previous==="function"){
+        try{previous();}catch(e){}
+      }
+
+      resolve();
+    };
+
+    let script=document.querySelector(
+      'script[src="https://www.youtube.com/iframe_api"]'
+    );
+
+    if(!script){
+
+      script=document.createElement("script");
+      script.src="https://www.youtube.com/iframe_api";
+      script.async=true;
+
+      script.onerror=()=>{
+        clearTimeout(timeout);
+        reject(new Error("Unable to load YouTube API"));
+      };
+
+      document.head.appendChild(script);
+    }
+  });
+
+  return ytApiPromise;
+}
+
+/* ================= VIDEO PLAYER ================= */
+
+function setBtn(){
+
+  const b=document.getElementById("ctl");
+
+  if(b){
+    b.textContent=playing?"⏸ Pause":"▶ Play";
+  }
+
+  const tap=document.getElementById("tap");
+
+  if(tap){
+    tap.classList.toggle("on",playing);
+  }
+}
+
+function togglePlay(){
+
+  if(!player)return;
+
+  try{
+
+    if(player.getPlayerState()===1){
+      player.pauseVideo();
+    }else{
+      player.playVideo();
+    }
+
+  }catch(e){}
+}
+
+function seekBy(seconds){
+
+  if(!player)return;
+
+  try{
+
+    const current=player.getCurrentTime()||0;
+    const duration=player.getDuration()||0;
+
+    let target=Math.max(0,current+seconds);
+
+    if(duration>0){
+      target=Math.min(target,duration);
+    }
+
+    player.seekTo(target,true);
+
+  }catch(e){}
+}
+
+function playerError(box,errorCode){
+
+  player=null;
+  playing=false;
+
+  let message="This video cannot be embedded or played.";
+
+  if(errorCode===100){
+    message="This video is unavailable or has been removed.";
+  }else if(errorCode===101||errorCode===150){
+    message="The video owner has disabled playback on external websites.";
+  }else if(errorCode===2){
+    message="The video ID is invalid.";
+  }else if(errorCode===5){
+    message="The video cannot be played in this browser.";
+  }else if(errorCode===153){
+    message="YouTube could not verify the player request. Check the page referrer and hosting settings.";
+  }
+
+  box.innerHTML=
+    '<div class="frame"><div class="note">'+message+
+    '<br>You can still answer below.</div></div>';
+
+  const controls=document.getElementById("videoControls");
+
+  if(controls){
+    controls.style.display="none";
+  }
+}
+
+async function mountPlayer(box,videoId,myToken){
+
+  box.innerHTML=`
+    <div class="frame">
+      <div id="ytPlayer" class="yt-player"></div>
+      <button class="tap" id="tap" aria-label="Play or pause">
+        <span>▶</span>
+      </button>
+    </div>
+
+    <div class="video-controls" id="videoControls">
+      <button class="vbtn" id="rewind">↶ 10s</button>
+      <button class="vbtn" id="ctl">▶ Play</button>
+      <button class="vbtn" id="forward">10s ↷</button>
+    </div>
+  `;
+
+  document.getElementById("ctl").onclick=togglePlay;
+  document.getElementById("tap").onclick=togglePlay;
+
+  document.getElementById("rewind").onclick=()=>{
+    seekBy(-10);
+  };
+
+  document.getElementById("forward").onclick=()=>{
+    seekBy(10);
+  };
+
+  try{
+
+    await loadYouTubeAPI();
+
+    if(myToken!==token)return;
+
+    if(!window.YT||!window.YT.Player){
+      playerError(box);
+      return;
+    }
+
+    player=new YT.Player("ytPlayer",{
+
+      width:"100%",
+      height:"100%",
+
+      videoId:videoId,
+
+      playerVars:{
+        autoplay:0,
+        controls:0,
+        rel:0,
+        playsinline:1,
+        enablejsapi:1,
+        origin:location.origin
+      },
+
+      events:{
+
+        onReady:function(event){
+
+          if(myToken!==token)return;
+
+          player=event.target;
+
+          const iframe=player.getIframe();
+
+          if(iframe){
+            iframe.referrerPolicy="strict-origin-when-cross-origin";
+            iframe.setAttribute(
+              "allow",
+              "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture; web-share"
+            );
+          }
+
+          playing=false;
+          setBtn();
+        },
+
+        onStateChange:function(event){
+
+          if(myToken!==token)return;
+
+          playing=event.data===YT.PlayerState.PLAYING;
+          setBtn();
+        },
+
+        onError:function(event){
+
+          if(myToken!==token)return;
+
+          playerError(box,event.data);
+        }
+      }
+    });
+
+  }catch(error){
+
+    if(myToken===token){
+      playerError(box);
+    }
+  }
+}
+
+function showVideo(i,box){
+
+  const myToken=token;
+
+  box.innerHTML=`
+    <div class="frame">
+      <div class="note">Loading video…</div>
+    </div>
+  `;
+
+  mountPlayer(box,VIDEOS[i],myToken);
+}
+
+/* ================= CONFETTI ================= */
+
+function confetti(){
+
+  const c=document.createElement("canvas");
+  c.className="confetti";
+  c.width=innerWidth;
+  c.height=innerHeight;
+
+  document.body.appendChild(c);
+
+  const g=c.getContext("2d");
+
+  const colors=[
+    "#d90429","#ffffff","#ffb703",
+    "#16a34a","#3b82f6","#f472b6"
+  ];
+
+  const particles=Array.from({length:160},()=>({
+    x:c.width/2,
+    y:c.height*.35,
+    vx:(Math.random()-.5)*17,
+    vy:-Math.random()*15-4,
+    s:Math.random()*8+4,
+    r:Math.random()*6,
+    vr:(Math.random()-.5)*.4,
+    col:colors[Math.floor(Math.random()*colors.length)]
+  }));
+
+  const start=performance.now();
+
+  (function frame(now){
+
+    const elapsed=now-start;
+
+    g.clearRect(0,0,c.width,c.height);
+
+    particles.forEach(p=>{
+
+      p.vy+=.32;
+      p.x+=p.vx;
+      p.y+=p.vy;
+      p.r+=p.vr;
+
+      g.save();
+      g.translate(p.x,p.y);
+      g.rotate(p.r);
+
+      g.globalAlpha=Math.max(0,1-elapsed/2500);
+      g.fillStyle=p.col;
+      g.fillRect(-p.s/2,-p.s/4,p.s,p.s/2);
+
+      g.restore();
+    });
+
+    if(elapsed<2500){
+      requestAnimationFrame(frame);
+    }else{
+      c.remove();
+    }
+
+  })(start);
+}
+
+/* ================= COMPLETION JINGLE ================= */
+
+function completionJingle(){
+
+  try{
+
+    const AC=window.AudioContext||window.webkitAudioContext;
+    const ac=new AC();
+
+    const notes=[
+      [523.25,.18],
+      [659.25,.18],
+      [783.99,.18],
+      [1046.5,.45]
+    ];
+
+    notes.forEach((n,i)=>{
+
+      const o=ac.createOscillator();
+      const g=ac.createGain();
+
+      o.type="sine";
+      o.frequency.value=n[0];
+
+      g.gain.setValueAtTime(.001,ac.currentTime+i*.2);
+      g.gain.exponentialRampToValueAtTime(.13,ac.currentTime+i*.2+.04);
+      g.gain.exponentialRampToValueAtTime(.001,ac.currentTime+i*.2+n[1]);
+
+      o.connect(g);
+      g.connect(ac.destination);
+
+      o.start(ac.currentTime+i*.2);
+      o.stop(ac.currentTime+i*.2+n[1]);
+    });
+
+    setTimeout(()=>ac.close(),1600);
+
+  }catch(e){}
+}
+
+/* ================= WRONG ANSWER VIBRATION ================= */
+
+function wrongVibration(){
+
+  try{
+    if(navigator.vibrate){
+      navigator.vibrate([100,50,100]);
+    }
+  }catch(e){}
+}
+
+/* ================= COMPLETION SCREEN ================= */
+
+function finishTasks(){
+
+  if(finishing)return;
+
+  finishing=true;
+  token++;
+  player=null;
+
+  confetti();
+  completionJingle();
+
+  app.innerHTML=`
+    <div class="done">
+
+      <div class="trophy">🏆</div>
+
+      <h2>REWARD ACCOMPLISHED!</h2>
+
+      <p>
+        Excellent work! You have successfully
+        completed all your Brand Spotter tasks.
+      </p>
+
+      <div class="final-flame">
+        <strong>🔥 ${flames()}</strong>
+        <small>Total Flames Earned</small>
+      </div>
+
+      <h3 style="color:#d90429;font-size:20px">
+        ${NO_MORE}
+      </h3>
+
+      <p>
+        You have completed all available
+        Brand Spotter questions for today.
+      </p>
+
+      <button class="close-btn" id="closePage">
+        CLOSE PAGE & CHECK BALANCE
+      </button>
+
+      <p class="done-note">
+        Return to AdPulse and check your wallet balance.
+      </p>
+
+    </div>
+  `;
+
+  document.getElementById("closePage").onclick=()=>{
+
+    window.close();
+
+    setTimeout(()=>{
+      const b=document.getElementById("closePage");
+
+      if(b){
+        b.textContent="YOU CAN NOW CLOSE THIS PAGE";
+      }
+    },300);
+  };
+}
+
+/* ================= RENDER QUESTIONS ================= */
+
+function render(){
+
+  token++;
+  player=null;
+
+  if(idx>=TASKS.length){
+    finishTasks();
+    return;
+  }
+
+  const task=TASKS[idx];
+
+  app.innerHTML=`
+
+    <div class="top">
+      <span>Question ${idx+1} of ${TASKS.length}</span>
+      <span class="flame" id="flame">🔥 ${flames()}</span>
+    </div>
+
+    <div class="reward">
+      <small>Correct answer reward</small>
+      <strong>+50 🔥</strong>
+    </div>
+
+    <div class="bar">
+      <div style="width:${idx/TASKS.length*100}%"></div>
+    </div>
+
+    <div class="video-title">
+      VIDEO TASK ${idx+1}
+    </div>
+
+    <div id="m"></div>
+
+    <h2 class="question"></h2>
+
+    <div id="opts"></div>
+
+    <div class="feedback" id="feedback"></div>
+  `;
+
+  showVideo(idx,document.getElementById("m"));
+
+  app.querySelector(".question").textContent=task.q;
+
+  const optionsBox=document.getElementById("opts");
+
+  shuffle(task.options).forEach(option=>{
+
+    const button=document.createElement("button");
+
+    button.className="opt";
+    button.textContent=option;
+
+    button.onclick=()=>pick(button,option===task.answer);
+
+    optionsBox.appendChild(button);
+  });
+}
+
+/* ================= ANSWER SYSTEM ================= */
+
+function pick(button,correct){
+
+  if(button.disabled)return;
+
+  const feedback=document.getElementById("feedback");
+
+  if(correct){
+
+    document.querySelectorAll(".opt").forEach(b=>{
+      b.disabled=true;
+    });
+
+    button.classList.add("good");
+
+    feedback.textContent="✓ CORRECT! +50 🔥";
+
+    const flame=document.getElementById("flame");
+
+    if(flame){
+      flame.textContent="🔥 "+(flames()+50);
+      flame.classList.add("bump");
+    }
+
+    confetti();
+
+    setTimeout(()=>{
+
+      idx++;
+
+      save();
+
+      render();
+
+    },1300);
+
+  }else{
+
+    button.classList.add("bad");
+    button.disabled=true;
+
+    wrongVibration();
+
+    feedback.textContent="✕ Incorrect! Try another answer.";
+  }
+}
+
+/* ================= START ================= */
+
+render();
+
+</script>
+</body>
+</html>
